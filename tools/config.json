@@ -1,0 +1,164 @@
+{
+  "_meta": {
+    "fuente": "workflows/outbound_u3tech_v2.md, seccion 1",
+    "version_workflow": "2.0",
+    "advertencia": "Este archivo refleja infraestructura EXISTENTE en ClickUp. No se crean campos ni estatus nuevos. Si algo no esta aca, se codifica con las convenciones de la seccion 2 del workflow.",
+    "pendiente": "Los UUID de opciones de dropdown estan vacios. Se capturan una sola vez con GET /api/v2/list/{list_id}/field (prompt 2 del workflow). ClickUp escribe dropdowns por UUID de opcion: si se pasa el nombre, la escritura falla en silencio."
+  },
+
+  "workspace_id": "9011309867",
+  "space_id": "90111392363",
+
+  "icp": {
+    "a": {
+      "folder_id": "90118225069",
+      "folder_name": "PROSPECCION ICP A",
+      "lists": {
+        "empresas": "901114270245",
+        "contactos": "901114166128",
+        "secuencia": "901114270238"
+      }
+    },
+    "b": {
+      "folder_id": "90118241361",
+      "folder_name": "PROSPECCION ICP B",
+      "lists": {
+        "empresas": "901114301674",
+        "contactos": "901114301675",
+        "secuencia": "901114301676"
+      }
+    }
+  },
+
+  "listas_externas": {
+    "clientes_udh": {
+      "list_id": "901105567813",
+      "uso": "Cruce obligatorio de deduplicacion antes de crear cualquier empresa o contacto. Seccion 3.4 del workflow."
+    }
+  },
+
+  "statuses": {
+    "empresas": ["por ser contactado", "en secuencia", "rechazado", "complete"],
+    "contactos": ["nuevo", "intentando", "conectado", "no calificado", "calificado"],
+    "secuencia": ["draft", "complete"]
+  },
+
+  "priority_map": {
+    "urgent": 1,
+    "high": 2,
+    "normal": 3,
+    "low": 4,
+    "ninguna": null
+  },
+
+  "custom_fields": {
+    "ID :": {
+      "id": "6e0c453a-484f-46f6-859a-ac52ae75fb19",
+      "type": "short_text",
+      "listas": ["empresas", "contactos", "secuencia"]
+    },
+    "Empresa:": {
+      "id": "3be6f6bc-75c2-46fb-9d98-0d5109419166",
+      "type": "short_text",
+      "listas": ["empresas", "contactos"]
+    },
+    "Apollo ID :": {
+      "id": "7d724573-0c36-45da-aa69-cfbaad0f3302",
+      "type": "short_text",
+      "listas": ["empresas", "contactos"]
+    },
+    "Steps secuencia :": {
+      "id": "03644630-f85f-4a23-9813-c627fa9a188d",
+      "type": "dropdown",
+      "listas": ["contactos", "secuencia"],
+      "rango": "1 a 14",
+      "options": {}
+    },
+    "DOMINIO :": {
+      "id": "15f1b445-f863-4eac-90d2-8ba088ea11a7",
+      "type": "url",
+      "listas": ["empresas"]
+    },
+    "Industria": {
+      "id": "3c945c1c-23b5-44cb-933d-787b8ac5fff7",
+      "type": "short_text",
+      "listas": ["empresas"]
+    },
+    "Pais": {
+      "id": "2aed75d9-4fdc-4b95-8ec3-921340fa9ee6",
+      "type": "short_text",
+      "listas": ["empresas"]
+    },
+    "Tamaño (colaboradores) :": {
+      "id": "0e3c13d6-c271-4856-8fcf-a338960ce0e5",
+      "type": "dropdown",
+      "listas": ["empresas"],
+      "options": {}
+    },
+    "Contexto de Empresa :": {
+      "id": "18ce7868-2f89-4f63-a822-a2fdd46da8d0",
+      "type": "text",
+      "listas": ["empresas"],
+      "cabecera": ["SENAL", "PLATAFORMA", "DEVS_INTERNOS", "RADAR", "CICLO"]
+    },
+    "Correo": {
+      "id": "74ba540f-7890-4492-af11-ac288486c64b",
+      "type": "email",
+      "listas": ["contactos"]
+    },
+    "Telefono": {
+      "id": "b6687052-1e18-40e4-9442-fb2194cf77ff",
+      "type": "phone",
+      "listas": ["contactos"]
+    },
+    "Linkedin": {
+      "id": "1d881441-4c15-4bd9-93d6-2823b3b5c1ef",
+      "type": "short_text",
+      "listas": ["contactos"]
+    },
+    "Contexto de la persona :": {
+      "id": "bf90ea67-0cd0-4a03-821f-0439c75c3a31",
+      "type": "text",
+      "listas": ["contactos"],
+      "cabecera": ["PERFIL", "FUENTE", "SENAL"]
+    },
+    "Tipo :": {
+      "id": "02e55b7a-152f-4e15-8dd5-3f1feeed2d12",
+      "type": "dropdown",
+      "listas": ["contactos"],
+      "options": {}
+    },
+    "Fecha de Última Interacción": {
+      "id": "370d35b2-1a3f-4c23-81a9-40cb500b28fe",
+      "type": "date",
+      "listas": ["contactos"]
+    },
+    "Asunto :": {
+      "id": "039d0bd6-8959-480c-8a96-860175fb3824",
+      "type": "text",
+      "listas": ["secuencia"]
+    },
+    "Cuerpo del correo :": {
+      "id": "dd1eed58-419f-4591-ac38-220702adcbe8",
+      "type": "text",
+      "listas": ["secuencia"]
+    },
+    "Gmail thread ID :": {
+      "id": "4dffff68-0fac-49c2-8f44-7c3887e6b562",
+      "type": "short_text",
+      "listas": ["secuencia"],
+      "formato": "threadId|messageId"
+    },
+    "ID de correo :": {
+      "id": "2946d49a-6bf7-4ce1-98e9-de68746af8f6",
+      "type": "short_text",
+      "listas": ["secuencia"],
+      "formato": "{ICP}-{contactoID}-P{paso:02d}"
+    },
+    "Fecha de envío :": {
+      "id": "925dd838-2db5-4e7e-9588-4686caf83ca1",
+      "type": "text",
+      "listas": ["secuencia"]
+    }
+  }
+}

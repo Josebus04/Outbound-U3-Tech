@@ -3,12 +3,12 @@
     "fuente": "workflows/outbound_u3tech_v2.md, seccion 1",
     "version_workflow": "2.0",
     "advertencia": "Este archivo refleja infraestructura EXISTENTE en ClickUp. No se crean campos ni estatus nuevos. Si algo no esta aca, se codifica con las convenciones de la seccion 2 del workflow.",
-    "pendiente": "Los UUID de opciones de dropdown estan vacios. Se capturan una sola vez con GET /api/v2/list/{list_id}/field (prompt 2 del workflow). ClickUp escribe dropdowns por UUID de opcion: si se pasa el nombre, la escritura falla en silencio."
+    "pendiente": null,
+    "dropdowns_capturados": "2026-08-18 via GET /api/v2/list/{list_id}/field sobre las 6 listas. Los 3 dropdowns son compartidos a nivel space: mismos UUID de opcion en ICP A e ICP B.",
+    "regla_dropdowns": "ClickUp escribe dropdowns por UUID de opcion, nunca por nombre. Pasar el nombre falla EN SILENCIO y deja el campo vacio. Ojo: dos nombres de opcion traen espacio final ('1 - 10 ' y 'Whatsapp '). El lookup nombre -> UUID debe normalizar con .strip() en ambos lados."
   },
-
   "workspace_id": "9011309867",
   "space_id": "90111392363",
-
   "icp": {
     "a": {
       "folder_id": "90118225069",
@@ -29,20 +29,31 @@
       }
     }
   },
-
   "listas_externas": {
     "clientes_udh": {
       "list_id": "901105567813",
       "uso": "Cruce obligatorio de deduplicacion antes de crear cualquier empresa o contacto. Seccion 3.4 del workflow."
     }
   },
-
   "statuses": {
-    "empresas": ["por ser contactado", "en secuencia", "rechazado", "complete"],
-    "contactos": ["nuevo", "intentando", "conectado", "no calificado", "calificado"],
-    "secuencia": ["draft", "complete"]
+    "empresas": [
+      "por ser contactado",
+      "en secuencia",
+      "rechazado",
+      "complete"
+    ],
+    "contactos": [
+      "nuevo",
+      "intentando",
+      "conectado",
+      "no calificado",
+      "calificado"
+    ],
+    "secuencia": [
+      "draft",
+      "complete"
+    ]
   },
-
   "priority_map": {
     "urgent": 1,
     "high": 2,
@@ -50,115 +61,211 @@
     "low": 4,
     "ninguna": null
   },
-
   "custom_fields": {
     "ID :": {
       "id": "6e0c453a-484f-46f6-859a-ac52ae75fb19",
       "type": "short_text",
-      "listas": ["empresas", "contactos", "secuencia"]
+      "listas": [
+        "empresas",
+        "contactos",
+        "secuencia"
+      ]
     },
     "Empresa:": {
       "id": "3be6f6bc-75c2-46fb-9d98-0d5109419166",
       "type": "short_text",
-      "listas": ["empresas", "contactos"]
+      "listas": [
+        "empresas",
+        "contactos"
+      ]
     },
     "Apollo ID :": {
       "id": "7d724573-0c36-45da-aa69-cfbaad0f3302",
       "type": "short_text",
-      "listas": ["empresas", "contactos"]
+      "listas": [
+        "empresas",
+        "contactos"
+      ]
     },
     "Steps secuencia :": {
       "id": "03644630-f85f-4a23-9813-c627fa9a188d",
       "type": "dropdown",
-      "listas": ["contactos", "secuencia"],
+      "listas": [
+        "contactos",
+        "secuencia"
+      ],
       "rango": "1 a 14",
-      "options": {}
+      "options": {
+        "1": "02c5f54b-93f8-4f06-9922-329094ae123a",
+        "2": "b6b86b07-7c21-46c4-a0ce-91996ce0e0cd",
+        "3": "3c58c0f7-f8f4-476d-9370-b3709ed14b67",
+        "4": "eec019b1-4a5c-4ac0-a1f5-b22a6065c124",
+        "5": "8f4c897d-1d0f-45ee-8663-13904e8d356a",
+        "6": "943b3deb-b682-4483-b0e2-5c8622ab434d",
+        "7": "65f7db6e-e5bb-4890-8d40-9845ffce6762",
+        "8": "15ef23e6-2523-45ac-8773-9703deaad83c",
+        "9": "55b13ee4-28cd-4578-b992-c4766c9dd1b9",
+        "10": "7f23b868-aac1-4036-b317-a0ce2b5f9724",
+        "11": "108c2358-bb76-42ea-866a-16cd7846fb95",
+        "12": "eb353241-c824-4c80-9393-89479fb0e251",
+        "13": "8aa6c653-b1ae-4cd5-aa24-1cb4ef1ccb4e",
+        "14": "f47351fb-6aac-4587-90a5-bb03ab5b6a0d"
+      },
+      "verificado_en": [
+        "901114166128",
+        "901114270238",
+        "901114301675",
+        "901114301676"
+      ]
     },
     "DOMINIO :": {
       "id": "15f1b445-f863-4eac-90d2-8ba088ea11a7",
       "type": "url",
-      "listas": ["empresas"]
+      "listas": [
+        "empresas"
+      ]
     },
     "Industria": {
       "id": "3c945c1c-23b5-44cb-933d-787b8ac5fff7",
       "type": "short_text",
-      "listas": ["empresas"]
+      "listas": [
+        "empresas"
+      ]
     },
     "Pais": {
       "id": "2aed75d9-4fdc-4b95-8ec3-921340fa9ee6",
       "type": "short_text",
-      "listas": ["empresas"]
+      "listas": [
+        "empresas"
+      ]
     },
     "Tamaño (colaboradores) :": {
       "id": "0e3c13d6-c271-4856-8fcf-a338960ce0e5",
       "type": "dropdown",
-      "listas": ["empresas"],
-      "options": {}
+      "listas": [
+        "empresas"
+      ],
+      "options": {
+        "1 - 10 ": "e23505a7-f1d1-4a63-a3c1-11bdff053d6a",
+        "10 - 50": "208048b7-4ef0-442d-b76c-d5e2e20b8007",
+        "50 - 100": "e183690f-ec92-4182-93ef-4fdffd746706",
+        "+ 100": "c8b70abd-af59-416b-8996-b7c229dd805f"
+      },
+      "verificado_en": [
+        "901114270245",
+        "901114301674"
+      ],
+      "_nota": "La opcion '1 - 10 ' lleva UN ESPACIO AL FINAL en ClickUp. Los buckets son mas gruesos que los rangos de Apollo del ICP: Apollo '1,10' y '11,20' caen en '1 - 10 ' y '10 - 50'; '51,100' cae en '50 - 100'; '101,200' y '201,500' caen en '+ 100'."
     },
     "Contexto de Empresa :": {
       "id": "18ce7868-2f89-4f63-a822-a2fdd46da8d0",
       "type": "text",
-      "listas": ["empresas"],
-      "cabecera": ["SENAL", "PLATAFORMA", "DEVS_INTERNOS", "RADAR", "CICLO"]
+      "listas": [
+        "empresas"
+      ],
+      "cabecera": [
+        "SENAL",
+        "PLATAFORMA",
+        "DEVS_INTERNOS",
+        "RADAR",
+        "CICLO"
+      ]
     },
     "Correo": {
       "id": "74ba540f-7890-4492-af11-ac288486c64b",
       "type": "email",
-      "listas": ["contactos"]
+      "listas": [
+        "contactos"
+      ]
     },
     "Telefono": {
       "id": "b6687052-1e18-40e4-9442-fb2194cf77ff",
       "type": "phone",
-      "listas": ["contactos"]
+      "listas": [
+        "contactos"
+      ]
     },
     "Linkedin": {
       "id": "1d881441-4c15-4bd9-93d6-2823b3b5c1ef",
       "type": "short_text",
-      "listas": ["contactos"]
+      "listas": [
+        "contactos"
+      ]
     },
     "Contexto de la persona :": {
       "id": "bf90ea67-0cd0-4a03-821f-0439c75c3a31",
       "type": "text",
-      "listas": ["contactos"],
-      "cabecera": ["PERFIL", "FUENTE", "SENAL"]
+      "listas": [
+        "contactos"
+      ],
+      "cabecera": [
+        "PERFIL",
+        "FUENTE",
+        "SENAL"
+      ]
     },
     "Tipo :": {
       "id": "02e55b7a-152f-4e15-8dd5-3f1feeed2d12",
       "type": "dropdown",
-      "listas": ["contactos"],
-      "options": {}
+      "listas": [
+        "contactos"
+      ],
+      "options": {
+        "Correo": "b8a21143-cbee-4998-a4f7-8b9d34591a45",
+        "Linkedin": "1cb6de58-17f2-4c33-b966-b8cd2a9e2471",
+        "Whatsapp ": "1014e090-12f9-4630-b34f-103746f18335",
+        "Meet": "1bdfab34-cc38-4f2e-96b9-6b19451e9d2e",
+        "Llamada": "616c459a-cae6-473c-bc8b-02f6699de97e"
+      },
+      "verificado_en": [
+        "901114166128",
+        "901114301675"
+      ],
+      "_nota": "Es un campo de CANAL, no de perfil. La opcion 'Whatsapp ' lleva UN ESPACIO AL FINAL. El perfil del contacto se codifica con prioridad nativa, seccion 2.3 del workflow."
     },
     "Fecha de Última Interacción": {
       "id": "370d35b2-1a3f-4c23-81a9-40cb500b28fe",
       "type": "date",
-      "listas": ["contactos"]
+      "listas": [
+        "contactos"
+      ]
     },
     "Asunto :": {
       "id": "039d0bd6-8959-480c-8a96-860175fb3824",
       "type": "text",
-      "listas": ["secuencia"]
+      "listas": [
+        "secuencia"
+      ]
     },
     "Cuerpo del correo :": {
       "id": "dd1eed58-419f-4591-ac38-220702adcbe8",
       "type": "text",
-      "listas": ["secuencia"]
+      "listas": [
+        "secuencia"
+      ]
     },
     "Gmail thread ID :": {
       "id": "4dffff68-0fac-49c2-8f44-7c3887e6b562",
       "type": "short_text",
-      "listas": ["secuencia"],
+      "listas": [
+        "secuencia"
+      ],
       "formato": "threadId|messageId"
     },
     "ID de correo :": {
       "id": "2946d49a-6bf7-4ce1-98e9-de68746af8f6",
       "type": "short_text",
-      "listas": ["secuencia"],
+      "listas": [
+        "secuencia"
+      ],
       "formato": "{ICP}-{contactoID}-P{paso:02d}"
     },
     "Fecha de envío :": {
       "id": "925dd838-2db5-4e7e-9588-4686caf83ca1",
       "type": "text",
-      "listas": ["secuencia"]
+      "listas": [
+        "secuencia"
+      ]
     }
   }
 }

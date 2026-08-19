@@ -1,0 +1,8 @@
+# Dependencias de la máquina de prospección. Sección 4 del workflow.
+anthropic
+requests
+python-dotenv
+# Solo hacen falta si la sección 11 se resuelve por Gmail propio (camino B).
+google-auth-oauthlib
+google-auth-httplib2
+google-api-python-client

@@ -418,7 +418,9 @@ def correr(icp: str, days_ahead: int, limite: int | None, dry_run: bool) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="Redacta con Claude los correos pendientes de la cadencia.")
-    parser.add_argument("--icp", required=True, choices=["a", "b"])
+    # El cron de la sección 8 invoca este script sin --icp, así que no puede
+    # ser obligatorio. Sin bandera, redacta los dos ICP.
+    parser.add_argument("--icp", choices=["a", "b", "ambos"], default="ambos")
     parser.add_argument("--days-ahead", type=int, default=DEFAULT_DAYS_AHEAD,
                         dest="days_ahead",
                         help=f"ventana de vencimiento (default {DEFAULT_DAYS_AHEAD})")
@@ -438,11 +440,14 @@ def main(argv: list[str] | None = None) -> int:
               file=sys.stderr)
         return 1
 
+    icps = ["a", "b"] if args.icp == "ambos" else [args.icp]
     try:
-        return correr(args.icp, args.days_ahead, args.limit, args.dry_run)
+        codigos = [correr(icp, args.days_ahead, args.limit, args.dry_run)
+                   for icp in icps]
     except cu.ClickUpError as exc:
         print(f"\nERROR: {exc}", file=sys.stderr)
         return 1
+    return max(codigos) if codigos else 0
 
 
 if __name__ == "__main__":
